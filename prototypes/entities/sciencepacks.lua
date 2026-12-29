@@ -7,10 +7,10 @@ data.raw.item["logistic-science-pack"].subgroup = "sct-sciencepack-2"
 data.raw.item["logistic-science-pack"].order = "e[t2]-a[logistic-science-pack]"
 
 data.raw.item["chemical-science-pack"].subgroup = "sct-sciencepack-3"
-data.raw.item["chemical-science-pack"].order = "f[t3]-a[chemical-science-pack]"
+data.raw.item["chemical-science-pack"].order = "g[t3]-a[chemical-science-pack]"
 
 data.raw.item["military-science-pack"].subgroup = "sct-sciencepack-mil"
-data.raw.item["military-science-pack"].order = "g[mil]-a[military-science-pack]"
+data.raw.item["military-science-pack"].order = "f[mil]-a[military-science-pack]"
 
 data.raw.item["production-science-pack"].subgroup = "sct-sciencepack-prod"
 data.raw.item["production-science-pack"].order = "h[prod]-a[production-science-pack]"
