@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 2.1.1
+Date: ???
+  Changes:
+    - Removed unnecessary technology prerequisites
+  Bugfixes:
+    - Fixed that Lab 4 used express underground belts instead of turbo underground belts with Bob's Logistics
+---------------------------------------------------------------------------------------------------
 Version: 2.1.0
 Date: 26.07.2026
   Changes:

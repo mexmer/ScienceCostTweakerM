@@ -1,6 +1,6 @@
 {
   "name": "ScienceCostTweakerM",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "factorio_version":"2.1",
   "title": "ScienceCostTweaker Mod M",
   "author": "mexmer, KiwiHawk",
@@ -12,6 +12,7 @@
     "? omnimatter_science",
     "? bobtech",
     "? bobplates",
+    "? bobelectronics >= 3.0.2",
     "? aai-industry",
     "? omnimatter_energy",
     "? DiscoScience",

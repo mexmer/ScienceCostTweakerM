@@ -63,7 +63,9 @@ if mods["bobplates"] then
 
   if data.raw.fluid["bob-nitrogen"] then
     sctm.recipe_ingredient_replace("sct-t3-femto-lasers", "water", "bob-nitrogen")
-    sctm.tech_dependency_add("sct-lab-t3", "bob-nitrogen-processing")
+    if not mods["angelspetrochem"] then
+      sctm.tech_dependency_add("sct-lab-t3", "bob-nitrogen-processing")
+    end
   end
 
   if data.raw.item["bob-glass"] and data.raw.item["bob-silver-plate"] then
@@ -236,6 +238,7 @@ if mods["bobplates"] then
     sctm.tech_dependency_remove("sct-utility-science-pack", "battery")
     sctm.tech_dependency_add("sct-utility-science-pack", "bob-battery-2")
     sctm.tech_dependency_add("sct-utility-science-pack", "bob-ceramics")
+    sctm.tech_dependency_add("sct-utility-science-pack", "bob-tungsten-processing")
   end
 
   if data.raw.item["bob-titanium-plate"] and data.raw.item["bob-powdered-tungsten"] and data.raw.item["bob-ruby-5"] then
@@ -248,7 +251,11 @@ if mods["bobplates"] then
     }
     sctm.tech_dependency_add("sct-lab-t4", "bob-gem-processing-3")
     sctm.tech_dependency_add("sct-lab-t4", "bob-titanium-processing")
-    sctm.tech_dependency_add("sct-lab-t4", "bob-tungsten-processing")
+    if mods["angelssmelting"] then
+      sctm.tech_dependency_add("sct-lab-t4", "angels-tungsten-smelting-1")
+    else
+      sctm.tech_dependency_add("sct-lab-t4", "bob-tungsten-processing")
+    end
   end
 
   if data.raw.item["bob-tinned-copper-cable"] then
@@ -269,6 +276,7 @@ if mods["bobplates"] then
     sctm.recipe_ingredient_replace("sct-htech-random", "iron-gear-wheel", "bob-tungsten-gear-wheel")
     sctm.recipe_ingredient_add("sct-htech-random", { type = "item", name = "bob-nitinol-bearing", amount = 10 })
     sctm.tech_dependency_add("sct-utility-science-pack", "bob-nitinol-processing")
+    sctm.tech_dependency_add("sct-utility-science-pack", "bob-tungsten-processing")
   end
 
   -- lab intermediates
@@ -311,6 +319,7 @@ if mods["bobelectronics"] then
     sctm.recipe_ingredient_replace("sct-lab1-mechanization", "electronic-circuit", "bob-basic-circuit-board")
     sctm.recipe_ingredient_replace("sct-mil-circuit1", "electronic-circuit", "bob-basic-circuit-board")
   end
+  sctm.tech_dependency_add("sct-logistic-science-pack", "bob-electronics")
   if data.raw.item["bob-insulated-cable"] then
     sctm.recipe_ingredient_replace("sct-htech-capbank", "copper-cable", "bob-insulated-cable")
     sctm.recipe_ingredient_replace("sct-htech-injector", "copper-cable", "bob-insulated-cable")
@@ -456,10 +465,6 @@ if mods["bobtech"] then
     sctm.tech_dependency_add("sct-advanced-logistic-science-pack", "bob-brass-processing")
   end
 
-  if mods["bobelectronics"] and mods["bobplates"] then
-    sctm.tech_unlock_add("bob-gold-processing", "bob-gilded-copper-cable")
-    sctm.tech_unlock_remove("bob-advanced-processing-unit", "bob-gilded-copper-cable")
-  end
   if not mods["bobplates"] then
     -- Do nothing
   elseif mods["angelssmelting"] then
@@ -479,12 +484,7 @@ if mods["boblogistics"] then
     and settings.startup["bobmods-logistics-inserteroverhaul"].value
   then
     sctm.tech_dependency_remove("sct-lab-t2", "fast-inserter")
-    if data.raw.recipe["inserter"] then
-      sctm.recipe_ingredient_replace("sct-lab2-automatization", "fast-inserter", "inserter")
-      sctm.tech_dependency_add("sct-lab-t2", "bob-electronics")
-    else
-      sctm.recipe_ingredient_replace("sct-lab2-automatization", "fast-inserter", "inserter")
-    end
+    sctm.recipe_ingredient_replace("sct-lab2-automatization", "fast-inserter", "inserter")
     sctm.tech_dependency_add("sct-lab-t4", "bob-bulk-inserter-2")
   end
   if
@@ -492,7 +492,7 @@ if mods["boblogistics"] then
   then
     sctm.recipe_ingredient_replace("sct-lab1-mechanization", "transport-belt", "bob-basic-transport-belt")
   end
-  sctm.recipe_ingredient_replace("sct-lab4-construction", "express-underground-belt", "bob-turbo-underground-belt")
+  sctm.recipe_ingredient_replace("sct-lab4-construction", "express-underground-belt", "turbo-underground-belt")
   sctm.tech_dependency_remove("sct-lab-t4", "logistics-3")
   sctm.tech_dependency_add("sct-lab-t4", "logistics-4")
 end
