@@ -323,6 +323,13 @@ if mods["bobelectronics"] then
   if data.raw.item["bob-insulated-cable"] then
     sctm.recipe_ingredient_replace("sct-htech-capbank", "copper-cable", "bob-insulated-cable")
     sctm.recipe_ingredient_replace("sct-htech-injector", "copper-cable", "bob-insulated-cable")
+    -- The cable may already have been changed by the Bob's Plates or Angel's Smelting tweaks
+    for _, cable in pairs({ "copper-cable", "bob-tinned-copper-cable", "angels-wire-silver" }) do
+      sctm.recipe_ingredient_replace("sct-magenta-wire", cable, "bob-insulated-cable")
+    end
+    if mods["angelspetrochem"] then
+      sctm.tech_dependency_add("sct-production-science-pack", "angels-rubbers")
+    end
   end
 end
 
